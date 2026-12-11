@@ -48,6 +48,8 @@ pipeline{
 						sh """\
 							docker run \\
 							--rm \\
+							-e user \\
+							-e pass \\
 							-v \$(pwd)/logs:${CONT_ROOT}/logs \\
 							-v \$(pwd)/${env.OUTPUT_FOLDER}:${CONT_ROOT}/${env.OUTPUT_FOLDER} \\
 							--net=host \\
@@ -59,6 +61,8 @@ pipeline{
 						sh """\
 							docker run \\
 							--rm \\
+							-e user \\
+							-e pass \\
 							-v \$(pwd)/logs:${CONT_ROOT}/logs \\
 							-v \$(pwd)/${env.OUTPUT_FOLDER}:${CONT_ROOT}/${env.OUTPUT_FOLDER} \\
 							--net=host \\
