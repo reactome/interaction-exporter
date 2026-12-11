@@ -52,7 +52,7 @@ pipeline{
 							-v \$(pwd)/${env.OUTPUT_FOLDER}:${CONT_ROOT}/${env.OUTPUT_FOLDER} \\
 							--net=host \\
 							--name ${CONT_NAME}_exec ${ECR_URL}:latest \\
-							/bin/bash -c 'java -Xmx${env.JAVA_MEM_MAX}m -jar target/interaction-exporter-exec.jar --user "\$neo4jUser" --password "\$neo4jPass" --output ./${env.OUTPUT_FOLDER}/reactome.homo_sapiens.interactions --verbose'
+							/bin/bash -c 'java -Xmx${env.JAVA_MEM_MAX}m -jar target/interaction-exporter-exec.jar --user "\$user" --password "\$pass" --output ./${env.OUTPUT_FOLDER}/reactome.homo_sapiens.interactions --verbose'
 						"""
 
 						// Specify to generate interactions data for all species
@@ -63,7 +63,7 @@ pipeline{
 							-v \$(pwd)/${env.OUTPUT_FOLDER}:${CONT_ROOT}/${env.OUTPUT_FOLDER} \\
 							--net=host \\
 							--name ${CONT_NAME}_exec ${ECR_URL}:latest \\
-							/bin/bash -c 'java -Xmx${env.JAVA_MEM_MAX}m -jar target/interaction-exporter-exec.jar --user "\$neo4jUser" --password "\$neo4jPass" --output ./${env.OUTPUT_FOLDER}/reactome.all_species.interactions --species ALL --verbose'
+							/bin/bash -c 'java -Xmx${env.JAVA_MEM_MAX}m -jar target/interaction-exporter-exec.jar --user "\$user" --password "\$pass" --output ./${env.OUTPUT_FOLDER}/reactome.all_species.interactions --species ALL --verbose'
 						"""
 					}
 				}
